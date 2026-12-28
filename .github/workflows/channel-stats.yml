@@ -1,0 +1,38 @@
+name: Channel stats (read-only)
+
+# Daily read-only report for the Admin agent: views, likes, Shorts, weekly compilation, watch hours.
+# It never uploads or changes anything on YouTube and never commits to the repo.
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 06:47 IST, before the Admin agent's 07:38 IST morning report
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unlock encrypted files (public repo)
+        env:
+          SCRIPT_KEY: ${{ secrets.SCRIPT_KEY }}
+        run: python tools/kcrypt.py unlock
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -q -r requirements.txt
+
+      - name: Read channel stats
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python app/stats.py

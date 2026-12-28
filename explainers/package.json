@@ -1,0 +1,9 @@
+{
+  "name": "kahanimanch-explainers",
+  "private": true,
+  "description": "3D explainer videos (separate from the daily story workflow)",
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.160.0"
+  }
+}

@@ -1,0 +1,15 @@
+
+@font-face{font-family:B2;src:url(baloo-2-devanagari-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:B2;src:url(baloo-2-latin-700-normal.woff2) format('woff2');font-weight:700}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;font-family:B2;font-weight:700}
+canvas{position:absolute;left:0;top:0}
+#ov{position:absolute;inset:0;width:1280px;height:720px}
+#title{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:84px;color:#ffe04a;text-shadow:0 5px 0 #c2410c,0 0 26px rgba(0,0,0,.55)}
+#sub{position:absolute;top:640px;left:0;right:0;text-align:center;font-size:40px;color:#fff;text-shadow:0 3px 0 #1e3a8a}
+#chap{position:absolute;top:22px;left:26px;font-size:32px;color:#fff;background:#7c3aed;padding:2px 22px;border-radius:18px;box-shadow:0 3px 0 #4c1d95}
+#badge{position:absolute;top:22px;right:26px;font-size:40px;color:#fff;background:#e11d48;padding:2px 24px;border-radius:18px;box-shadow:0 3px 0 #881337}
+#qcard{position:absolute;left:140px;right:140px;top:200px;padding:30px 40px;text-align:center;font-size:52px;line-height:1.3;color:#1e1b4b;background:#fef9c3;border:6px solid #1e1b4b;border-radius:32px;box-shadow:0 10px 0 rgba(30,27,75,.35)}
+#qcard small{display:block;font-size:34px;color:#7c3aed}
+.lbl{position:absolute;font-size:30px;color:#1e1b4b;background:#fef08a;padding:0 16px;border-radius:14px;border:3px solid #1e1b4b;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 4px 0 rgba(30,27,75,.3)}
+.lbl.bad{background:#fecaca;border-color:#7f1d1d;color:#7f1d1d}
+#fade{position:absolute;inset:0;background:#000;opacity:0}

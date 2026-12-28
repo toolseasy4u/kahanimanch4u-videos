@@ -1,0 +1,119 @@
+name: "3D explainer video"
+# Separate from "Make cartoon video": 3D science explainers (explainers/<project>/).
+# Every night (22:15 IST, after the story videos) it makes the next video from explainers/queue.json,
+# uploads it PUBLIC to the "Knowledge for Kids" playlist and records it in explainers/uploaded.json.
+# One per night keeps the daily YouTube upload limit free for the story videos; if YouTube refuses
+# (limit reached), the same video is simply tried again the next night.
+
+on:
+  schedule:
+    - cron: "45 16 * * *"   # 22:15 IST
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Kaunsa video banana hai (explainers/ folder ka naam, jaise fan). Khaali = queue ka agla"
+        type: string
+        default: ""
+      upload:
+        description: "YouTube pe upload karo"
+        type: boolean
+        default: false
+      make_public:
+        description: "Upload ke baad seedha PUBLIC kar do"
+        type: boolean
+        default: false
+      publish_video:
+        description: "Sirf ye YouTube video PUBLIC karo (video id, jaise ACZGeUoxfPM) — kuch banta nahi"
+        type: string
+        default: ""
+      from_run:
+        description: "Naya mat banao: is run number ka bana video use karo"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # explainer-videos branch + explainers/uploaded.json
+  actions: read     # fetch the video of an earlier run (from_run)
+
+concurrency:
+  group: explainer-video
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unlock encrypted files (public repo)
+        env:
+          SCRIPT_KEY: ${{ secrets.SCRIPT_KEY }}
+        run: python tools/kcrypt.py unlock
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pick the video
+        id: pick
+        run: |
+          if [ -n "${{ inputs.publish_video }}" ]; then echo "p=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          P="${{ inputs.project }}"
+          if [ -z "$P" ]; then P=$(python explainers/next.py); fi
+          echo "Video: ${P:-none (queue empty)}"
+          echo "p=$P" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.upload }}" = "true" ]; then echo "up=true" >> "$GITHUB_OUTPUT"; else echo "up=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.make_public }}" = "true" ]; then echo "pub=true" >> "$GITHUB_OUTPUT"; else echo "pub=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Make a video public
+        if: ${{ inputs.publish_video != '' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python explainers/upload.py --publish "${{ inputs.publish_video }}"
+
+      - uses: actions/setup-node@v4
+        if: ${{ steps.pick.outputs.p != '' && inputs.from_run == '' }}
+        with:
+          node-version: "20"
+
+      - name: Install tools
+        if: ${{ steps.pick.outputs.p != '' && inputs.from_run == '' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts numpy google-api-python-client google-auth
+          cd explainers && npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+
+      - name: Make the 3D video (voice + render)
+        if: ${{ steps.pick.outputs.p != '' && inputs.from_run == '' }}
+        run: python explainers/build.py "explainers/${{ steps.pick.outputs.p }}"
+
+      - name: Upload to YouTube
+        id: upload
+        if: ${{ success() && steps.pick.outputs.p != '' && steps.pick.outputs.up == 'true' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          MAKE_PUBLIC: ${{ steps.pick.outputs.pub }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python explainers/upload.py "output/explainer_${{ steps.pick.outputs.p }}"
+
+      - name: Remember the upload (explainers/uploaded.json)
+        if: ${{ success() && steps.upload.outcome == 'success' }}
+        run: |
+          git config user.name "cartoon-bot"
+          git config user.email "cartoon-bot@users.noreply.github.com"
+          python explainers/record.py "${{ steps.pick.outputs.p }}" "output/explainer_${{ steps.pick.outputs.p }}"
+          git add explainers/uploaded.json
+          git commit -q -m "Explainer uploaded: ${{ steps.pick.outputs.p }}"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 7
+          done

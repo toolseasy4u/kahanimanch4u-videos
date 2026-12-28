@@ -1,0 +1,148 @@
+name: Make cartoon video
+
+on:
+  # No GitHub schedule (GitHub delays scheduled runs by hours, so videos landed at random times).
+  # The one daily start comes from the Claude task "KahaniManch4U daily scripts" at ~18:02 IST.
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Abhi naya video banao aur upload karo (48 ghante ka wait ignore)"
+        type: boolean
+        default: false
+      count:
+        description: "Kitne video line mein lagane hain (jaise 15). Roz free limit tak bante rahenge. 0 = normal"
+        type: string
+        default: "0"
+      remake:
+        description: "Ye kahaniyan dobara banao, jaise: s155 s156 private"
+        type: string
+        default: ""
+      vision_test:
+        description: "AI jaanch test (kuch nahi banta)"
+        type: boolean
+        default: false
+      drama:
+        description: "Family drama ka sample banao (file, jaise data/drama/sample1.json) — upload nahi hota"
+        type: string
+        default: ""
+      old_reels:
+        description: "Purane videos ki Reels Instagram + Facebook pe daalo (kitni, jaise 3). 0 = nahi"
+        type: string
+        default: "0"
+      old_shorts:
+        description: "Pehle bane videos ke Shorts banao (jinka Short nahi hai)"
+        type: boolean
+        default: false
+      compile:
+        description: "Abhi 5 purani kahaniyon ka lamba compilation video banao (warna har Sunday apne-aap)"
+        type: boolean
+        default: false
+      channel_seo:
+        description: "Sirf channel ki description/keywords (data/channel.json) YouTube pe set karo"
+        type: boolean
+        default: false
+      preview_story:
+        description: "Sirf preview (upload nahi): story id jaise s005. Khaali chhodo normal run ke liye"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # save progress + keep finished videos (encrypted) in the "videos" release
+  actions: read     # copy older videos from recent run artifacts (compilation backfill)
+
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unlock encrypted files (public repo)
+        env:
+          SCRIPT_KEY: ${{ secrets.SCRIPT_KEY }}
+        run: python tools/kcrypt.py unlock
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + Hindi font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-freefont-ttf libraqm0 libfribidi0 libharfbuzz0b > /dev/null
+
+      - name: Install Python packages
+        run: pip install -q -r requirements.txt
+
+      - name: Check secrets
+        continue-on-error: true
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python app/main.py doctor
+
+      - name: Make video
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          SCRIPT_KEY: ${{ secrets.SCRIPT_KEY }}
+        run: |
+          if [ -n "${{ inputs.remake }}" ]; then
+            python app/main.py remake ${{ inputs.remake }}
+          elif [ "${{ inputs.vision_test }}" = "true" ]; then
+            python app/imagegen.py check refs/krishna.png krishna || true
+            python app/imagegen.py check refs/krishna.png shiv || true
+            python app/imagegen.py selftest || true
+            for m in @cf/mistralai/mistral-small-3.1-24b-instruct; do
+              echo "== $m"; KCS_VISION_MODELS=$m python app/imagegen.py check refs/krishna.png krishna || true
+              KCS_VISION_MODELS=$m python app/imagegen.py check refs/krishna.png shiv || true
+            done
+          elif [ -n "${{ inputs.drama }}" ]; then
+            python app/drama.py "${{ inputs.drama }}"
+          elif [ "${{ inputs.old_reels }}" != "" ] && [ "${{ inputs.old_reels }}" != "0" ]; then
+            python app/main.py oldreels "${{ inputs.old_reels }}"
+          elif [ "${{ inputs.old_shorts }}" = "true" ]; then
+            python app/main.py oldshorts
+          elif [ "${{ inputs.compile }}" = "true" ]; then
+            python app/main.py compile
+          elif [ "${{ inputs.channel_seo }}" = "true" ]; then
+            python app/main.py channel
+          elif [ -n "${{ inputs.preview_story }}" ]; then
+            python app/main.py preview "${{ inputs.preview_story }}"
+          elif [ "${{ inputs.count }}" != "" ] && [ "${{ inputs.count }}" != "0" ]; then
+            python app/main.py run --count "${{ inputs.count }}"
+          elif [ "${{ inputs.force }}" = "true" ]; then
+            python app/main.py run --force
+          else
+            python app/main.py run
+          fi
+
+      - name: Save progress
+        if: always()
+        env:
+          SCRIPT_KEY: ${{ secrets.SCRIPT_KEY }}
+        run: |
+          python tools/kcrypt.py lock
+          git config user.name "cartoon-bot"
+          git config user.email "cartoon-bot@users.noreply.github.com"
+          git add refs/ || true
+          python tools/kcrypt.py check
+          if [ -f state.json ]; then git add state.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Progress: $(date -u +%F)"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
+          fi

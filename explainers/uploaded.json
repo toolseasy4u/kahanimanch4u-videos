@@ -1,0 +1,42 @@
+{
+ "fan": {
+  "video": "ACZGeUoxfPM",
+  "date": "2026-12-23",
+  "privacy": "public"
+ },
+ "bulb": {
+  "video": "_a4abi5b8ZY",
+  "date": "2026-12-22",
+  "privacy": "public"
+ },
+ "fridge": {
+  "video": "CjnqY-DSKjo",
+  "date": "2026-12-23",
+  "privacy": "public"
+ },
+ "cycle": {
+  "video": "UCgmc4BcIAA",
+  "date": "2026-12-24",
+  "privacy": "public"
+ },
+ "rain": {
+  "video": "DvV3EnvmFmY",
+  "date": "2026-12-25",
+  "privacy": "public"
+ },
+ "rainbow": {
+  "video": "TKoJ1B1liq4",
+  "date": "2026-12-25",
+  "privacy": "public"
+ },
+ "daynight": {
+  "video": "xkUeGvE5hOA",
+  "date": "2026-12-26",
+  "privacy": "public"
+ },
+ "moon": {
+  "video": "RyfxHRaPVkU",
+  "date": "2026-12-27",
+  "privacy": "public"
+ }
+}

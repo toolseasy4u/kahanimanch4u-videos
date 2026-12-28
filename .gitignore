@@ -1,0 +1,15 @@
+output/
+__pycache__/
+*.pyc
+node_modules/
+
+# PUBLIC repo: private files are committed only as *.enc (tools/crypt.py lock / unlock)
+scripts/*
+!scripts/*.enc
+data/**
+!data/**/
+!data/**/*.enc
+refs/*
+!refs/*.enc
+explainers/*/project.json
+explainers/ideas.json
