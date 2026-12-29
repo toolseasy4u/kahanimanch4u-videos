@@ -72,7 +72,6 @@ jobs:
           cache: pip
 
       - name: Install ffmpeg + Hindi font
-
         timeout-minutes: 10
         run: |
           sudo apt-get update -qq -o Acquire::Retries=3 -o Acquire::http::Timeout=30
