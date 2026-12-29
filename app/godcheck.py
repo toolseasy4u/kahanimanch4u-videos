@@ -37,10 +37,17 @@ QUESTION = (
     '"gender": "male" or "female"\n'
     '"age": "child" or "adult"\n'
     '"crown": true or false\n'
+    '"beard": true if it has a beard or a moustache, else false\n'
+    '"saree": true if it wears a saree, else false\n'
     '"moon_in_hair": true if a crescent moon is on the hair, else false\n'
     '"body_ok": false if there are extra or missing heads, faces or legs, or merged bodies, else true\n'
     'Also "photo": true if it looks like a real photograph instead of a drawing.\n'
     'Answer ONLY with JSON: {"photo": false, "figures": [{...}, {...}]}')
+
+
+# Owner 29 Dec 2026: Krishna ji was drawn with a beard, Durvasa rishi in a saree. These are always drawn clean-shaven.
+BEARDLESS = {"krishna", "krishna_raja", "ram", "lakshman", "vishnu", "shiv", "kartikeya", "prahlad", "dhruv",
+             "eklavya", "chandra"}
 
 
 def _yes(v):
@@ -90,6 +97,8 @@ def _fits(fig, cid):
         return False
     if cid == "krishna" and not child:
         return False
+    if cid in BEARDLESS and _yes(fig.get("beard")):
+        return False
     return True
 
 
@@ -126,6 +135,11 @@ def problems(js, ids, guest=False):
             bad.append("elephant trunk/ears on someone who is not Ganesh")
         if "body_ok" in f and _low(f["body_ok"]) in ("false", "no"):
             bad.append("broken body or face")
+        male, female = _low(f.get("gender")) == "male", _low(f.get("gender")) == "female"
+        if male and _yes(f.get("saree")):
+            bad.append("a man in a saree")
+        if female and _yes(f.get("beard")):
+            bad.append("a woman with a beard")
         if _yes(f.get("moon_in_hair")) and "shiv" not in want and "chandra" not in want and not guest:
             bad.append("Shiv's moon on someone else")
     missing = _match(want, figs)

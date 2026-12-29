@@ -206,6 +206,11 @@ def ensure_character_refs(story, cfg, cast, folder, log):
     wanted = list(story["characters"]) + (["guest"] if story.get("guest") else [])
     for cid in wanted:
         if cid == "guest":
+            if story.get("category") == "D":
+                # Owner 29 Dec 2026: the guests of a dharmik story are often several people (Draupadi and Durvasa
+                # rishi); one "model sheet" mixed them into one figure (a rishi in a saree). No guest picture here:
+                # every scene describes its guests in words and the god check looks at each figure.
+                continue
             path, name, look = Path(folder) / "guest_ref.png", "guest", story["guest"]
         else:
             c = cast["characters"][cid]
