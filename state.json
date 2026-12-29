@@ -762,9 +762,50 @@
       "ig_story_id": "18141026692662624",
       "fb_story_id": "2581244958950963",
       "reel_tries": 1
+    },
+    "s219": {
+      "title": "कृष्ण जी और एक पत्ता 🦚🍃 | द्रौपदी का अक्षय पात्र | धार्मिक कहानी",
+      "made": "2026-12-29",
+      "category": "D",
+      "intro_s": 3.0,
+      "outro_s": 11.27,
+      "video_id": "WjGS6-Fbnrg",
+      "privacy": "private",
+      "playlists_ok": true,
+      "thumb_ok": true,
+      "stored": true
+    },
+    "s220": {
+      "title": "गणेश जी के मोदक 🐘🍬 | मिल-बाँटकर खाओ | धार्मिक कहानी",
+      "made": "2026-12-29",
+      "category": "D",
+      "intro_s": 3.0,
+      "outro_s": 11.28,
+      "video_id": "Ew261w_snnM",
+      "privacy": "private",
+      "playlists_ok": true,
+      "thumb_ok": true,
+      "stored": true
+    },
+    "p003": {
+      "title": "टोपीवाला और बंदर 🧢🐒 | पंचतंत्र की कहानी | Cap Seller and Monkeys | बच्चों की कहानी",
+      "made": "2026-12-29",
+      "category": "C",
+      "intro_s": 3.0,
+      "outro_s": 11.28,
+      "video_id": "Qb2lUectkNE",
+      "privacy": "public",
+      "playlists_ok": true,
+      "thumb_ok": true,
+      "stored": true,
+      "short_id": "UthcJFmJ11I",
+      "fb_reel_id": "2071150796884242",
+      "ig_id": "17930813079201972",
+      "ig_story_id": "18138317314667226",
+      "fb_story_id": "1753555993152277"
     }
   },
-  "last_success": 1798477846.8658216,
+  "last_success": 1798564872.9349713,
   "playlists": {
     "हरियाली वन की कहानियाँ | KahaniManch4U": "PLRRSJ1J2pLvc",
     "सच्चाई और अच्छे संस्कार की कहानियाँ | KahaniManch4U": "PLJyEHeh7-GnM",
@@ -784,8 +825,8 @@
   },
   "backlog": 0,
   "day": {
-    "date": "2026-12-28",
-    "n": 5
+    "date": "2026-12-29",
+    "n": 3
   },
   "compilations": [
     {
@@ -937,7 +978,14 @@
       "privacy": "public",
       "title": "प्रोफ़ेसर बताओ 🎓 | शरीर, पहाड़ा और विज्ञान | आसान से मुश्किल 12 सवाल | बच्चों का Quiz | KahaniManch4U",
       "made": "2026-12-28 22:47"
+    },
+    "q5": {
+      "video_id": "JRpgSmQqljU",
+      "privacy": "public",
+      "title": "प्रोफ़ेसर बताओ 🎓 | जानवर, समय और जोड़-घटाव | आसान से मुश्किल 12 सवाल | बच्चों का Quiz | KahaniManch4U",
+      "made": "2026-12-29 22:59"
     }
   },
-  "last_quiz": "2026-12-28"
+  "last_quiz": "2026-12-29",
+  "_last_thumb_ok": true
 }
