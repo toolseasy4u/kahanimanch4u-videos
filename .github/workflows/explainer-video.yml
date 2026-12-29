@@ -84,7 +84,7 @@ jobs:
       - name: Install tools
         if: ${{ steps.pick.outputs.p != '' && inputs.from_run == '' }}
         run: |
-          sudo apt-get update -qq
+          sudo apt-get update -qq -o Acquire::Retries=3 -o Acquire::http::Timeout=30
           sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q edge-tts numpy google-api-python-client google-auth
           cd explainers && npm install --no-audit --no-fund && npx playwright install --with-deps chromium

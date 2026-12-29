@@ -72,8 +72,10 @@ jobs:
           cache: pip
 
       - name: Install ffmpeg + Hindi font
+
+        timeout-minutes: 10
         run: |
-          sudo apt-get update -qq
+          sudo apt-get update -qq -o Acquire::Retries=3 -o Acquire::http::Timeout=30
           sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-freefont-ttf libraqm0 libfribidi0 libharfbuzz0b > /dev/null
 
       - name: Install Python packages
