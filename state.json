@@ -803,9 +803,49 @@
       "playlists_ok": true,
       "thumb_ok": true,
       "stored": true
+    },
+    "s166": {
+      "title": "नए साल का वादा 🎉⭐ | नया साल 2027 | रोज़ एक अच्छी आदत | हिंदी कहानी",
+      "made": "2026-12-30",
+      "category": "G",
+      "intro_s": 3.0,
+      "outro_s": 11.27,
+      "video_id": "DzaCEHM3LCM",
+      "privacy": "public",
+      "playlists_ok": true,
+      "thumb_ok": true,
+      "stored": true,
+      "short_id": "OHT0p-5__-E",
+      "fb_reel_id": "30140104665607873",
+      "fb_story_id": "1141554015354409",
+      "reel_tries": 1
+    },
+    "s221": {
+      "title": "गणेश जी और कुबेर का भोज 🐘🍚 | घमंड मत करो | धार्मिक कहानी",
+      "made": "2026-12-30",
+      "category": "D",
+      "intro_s": 3.0,
+      "outro_s": 11.28,
+      "video_id": "ZhJD7yU3u8Q",
+      "privacy": "private",
+      "playlists_ok": true,
+      "thumb_ok": true,
+      "stored": true
+    },
+    "s222": {
+      "title": "गणेश जी ने लिखी महाभारत ✍️🐘 | एकदंत की कहानी | धार्मिक कहानी",
+      "made": "2026-12-30",
+      "category": "D",
+      "intro_s": 3.0,
+      "outro_s": 11.28,
+      "video_id": "iJ-h-jKC-nc",
+      "privacy": "private",
+      "playlists_ok": true,
+      "thumb_ok": true,
+      "stored": true
     }
   },
-  "last_success": 1798564872.9349713,
+  "last_success": 1798648933.4583368,
   "playlists": {
     "हरियाली वन की कहानियाँ | KahaniManch4U": "PLRRSJ1J2pLvc",
     "सच्चाई और अच्छे संस्कार की कहानियाँ | KahaniManch4U": "PLJyEHeh7-GnM",
@@ -825,7 +865,7 @@
   },
   "backlog": 0,
   "day": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "n": 3
   },
   "compilations": [
@@ -996,7 +1036,14 @@
       "privacy": "public",
       "title": "प्रोफ़ेसर बताओ 🎓 | जानवर, समय और जोड़-घटाव | आसान से मुश्किल 12 सवाल | बच्चों का Quiz | KahaniManch4U",
       "made": "2026-12-29 22:59"
+    },
+    "q6": {
+      "video_id": "6M86RVzSVAk",
+      "privacy": "public",
+      "title": "प्रोफ़ेसर बताओ 🎓 | फल, नंबर और प्रकृति | आसान से मुश्किल 12 सवाल | बच्चों का Quiz | KahaniManch4U",
+      "made": "2026-12-30 22:19"
     }
   },
-  "last_quiz": "2026-12-29"
+  "last_quiz": "2026-12-30",
+  "_last_thumb_ok": true
 }
