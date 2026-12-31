@@ -20,7 +20,7 @@ TRAITS = {
     "parvati": ("human", "other", "woman"), "sita": ("human", "other", "woman"),
     "yashoda": ("human", "other", "woman"), "shabri": ("human", "other", "woman"),
     "lakshman": ("human", "other", "man"), "narad": ("human", "other", "man"), "sudama": ("human", "other", "man"),
-    "shravan": ("human", "other", "man"), "hiranyakashipu": ("human", "other", "man"),
+    "shravan": ("human", "other", "man"), "kevat": ("human", "other", "man"), "hiranyakashipu": ("human", "other", "man"),
     "kartikeya": ("human", "other", "boy"), "prahlad": ("human", "other", "boy"), "dhruv": ("human", "other", "boy"),
     "eklavya": ("human", "other", "boy"), "chandra": ("human", "other", "man"),
 }  # surya (a face in the sky) and gilahari (a squirrel) are not human-like figures: not counted
