@@ -389,13 +389,17 @@ def english_title(cfg, hindi, log=None):
     return hindi
 
 def _title(im, text):
-    font_path = next((f for f in FONT_CANDIDATES if Path(f).exists()), None)
+    # The Noto Devanagari font has no English letters: English titles came out as empty boxes (29-31 Dec 2026).
+    baloo = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "Baloo2.ttf"
+    font_path = next((str(f) for f in ([baloo] if text.isascii() else []) + FONT_CANDIDATES if Path(f).exists()), None)
     if not font_path:
         return
     d = ImageDraw.Draw(im)
     size = 92
     while size > 40:
         font = ImageFont.truetype(font_path, size)
+        if font_path == str(baloo):
+            font.set_variation_by_axes([800])
         if d.textlength(text, font=font) < im.width - 80:
             break
         size -= 6

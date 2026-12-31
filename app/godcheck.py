@@ -152,6 +152,8 @@ def problems(js, ids, guest=False):
     if "elephant" not in str(guest).lower() and \
             count(lambda f: _low(f.get("face")) == "elephant") > sum(k[0] == "elephant" for k in kinds):
         bad.append("an extra Ganesh")
+    if "kevat" in ids and not guest and len(figs) > len(ids):
+        bad.append("an extra person")   # 31 Dec 2026: four passengers in Kevat's boat instead of three
     if not guest:
         if count(lambda f: _low(f.get("skin")) == "blue") > sum(k[1] == "blue" for k in kinds):
             bad.append("an extra blue god")
